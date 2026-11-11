@@ -1,5 +1,7 @@
 scripts:
-  upgrade: 'flutter pub add auto_size_text cached_network_image carousel_slider collection connectivity_plus dio flutter_bloc flutter_localization flutter_secure_storage intl pretty_dio_logger'
-  upgrade_dev: 'flutter pub add --dev flutter_lints'
-  upgrade_all: 'rps upgrade && rps upgrade_dev'
-  quick_push: 'git add . && git commit -m "quick push" && git push'
+  upgrade: 'dart run bin/upgrade_all_dependencies.dart'
+  test: 'flutter pub publish --dry-run'
+  publish: 'flutter pub publish'
+  cleans: 'flutter clean && cd example && flutter clean && cd ..'
+  push:
+    device: 'rps cleans && adb shell rm -rf /sdcard/Projects/everything_i_need/* && adb push . /sdcard/Projects/everything_i_need/ && flutter pub get'

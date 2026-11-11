@@ -1,4 +1,4 @@
-package com.mastertipsy.everything_i_need_example
+package com.mastertipsy.example
 
 import io.flutter.embedding.android.FlutterActivity
 

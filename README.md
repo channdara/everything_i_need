@@ -1,6 +1,6 @@
 # Add Dependency
 
-Since the plugin is not available on [pub.dev](https://pub.dev/) yet, you have to add dependency directly from GitHub.
+Since the package is not available on [pub.dev](https://pub.dev/) yet, you have to add dependency directly from GitHub.
 Note that the `ref` can be **branch name**, **commit hash** or **tag**.
 
 ```yaml
@@ -53,9 +53,25 @@ class _ApplicationState extends State<Application> {
 }
 ```
 
+# Tools
+
+Run these from a project that depends on this package. They use that project's
+`pubspec.yaml` and build output, so the script files stay here.
+
+```bash
+dart run everything_i_need:upgrade_all_dependencies
+dart run everything_i_need:copy_rename_apk_file
+```
+
+`upgrade_all_dependencies` rewrites caret dependencies in the current project to
+the latest versions `flutter pub add` allows.
+
+`copy_rename_apk_file` copies `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk`
+(or `app-release.apk`) to `releases/<name>-v<version>.apk`.
+
 # Sub-Dependencies
 
-We have use multiple dependencies inside this core plugin and also expose those plugin to user too.
+We have use multiple dependencies inside this core package and also expose those packages to user too.
 
 - auto_size_text
 - cached_network_image
